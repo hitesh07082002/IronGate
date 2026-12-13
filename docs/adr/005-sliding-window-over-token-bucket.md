@@ -25,7 +25,6 @@ Config uses `requests` (max count) + `window` (duration) + `strategy: "sliding_w
 - Focus implementation time on getting the Redis Lua script right, testing edge cases, and handling Redis failures.
 - Token bucket can be added later as a second strategy behind the same `strategy:` config field.
 - The `strategy` field exists from day 1 so adding token bucket later is just a new implementation, not a config schema change.
-- Rate limiting is accepted by design but not yet enabled in runtime. Current middleware still returns `501` for `rate_limit` until Phase 4 wires the implementation into the request flow.
 
 ## Alternatives Considered
 

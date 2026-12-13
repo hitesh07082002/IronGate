@@ -1,8 +1,6 @@
-# Production Deploy
+# Deploying IronGate
 
-This document is the operational reference for the IronGate production environment behind `https://irongate.hiteshsadhwani.xyz`.
-
-This is the current Phase 8 production layout. The planned Phase 9 Chaos Observatory docs add demo and observatory subdomains later, but those are not part of the live deployment until that phase is implemented and shipped.
+How to run IronGate on a single Linux server behind Caddy with HTTPS. The scripts need your server in `DEPLOY_HOST` and your domain in `DEPLOY_DOMAIN` (and `BASE_URL` for the health check on its own).
 
 ## Operator Checklist
 

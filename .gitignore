@@ -8,3 +8,10 @@ artifacts/demo/*.log
 artifacts/demo/*.mp4
 artifacts/demo/*.typescript
 .gstack/
+
+# Planning notes, kept locally only
+PROGRESS.md
+TODOS.md
+PROJECT_SPEC.md
+DESIGN_DOC.md
+docs/phase9-planning/
