@@ -2,7 +2,7 @@
 
 set -euo pipefail
 
-BASE_URL="${BASE_URL:-https://irongate.hiteshsadhwani.xyz}"
+BASE_URL="${BASE_URL:?Set BASE_URL, for example https://irongate.example.com}"
 BASE_URL="${BASE_URL%/}"
 
 require_cmd() {

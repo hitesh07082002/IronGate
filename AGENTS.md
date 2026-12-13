@@ -1,32 +1,14 @@
-# IronGate — Production-Grade API Gateway (Go)
+# IronGate
 
-## Project Overview
+API gateway in Go, built on the standard `net/http` library: routing, JWT auth, Redis rate limiting, retries, load balancing, circuit breaking, Prometheus/Grafana and OpenTelemetry.
 
-IronGate is a reverse-proxy API gateway built from scratch using Go's `net/http` standard library. The current implementation ships tracing, routing, load balancing, JWT authentication, Redis-backed sliding-window rate limiting, retry, circuit breaking, Prometheus-backed observability, hot reload, readiness, graceful shutdown, a benchmark harness, and recorded benchmark artifacts.
+Read [README.md](./README.md) first. [docs/architecture.md](./docs/architecture.md) describes how the code works today; if it disagrees with the code, fix the doc. Design decisions are in [docs/adr/](./docs/adr/).
 
-## Key Documentation
+## Request pipeline
 
-- [README.md](./README.md) — Quick start, verification commands, benchmark summary, demo flow
-- [PROJECT_SPEC.md](./PROJECT_SPEC.md) — Requirements, scope, feature specs, deployment plan, success criteria
-- [DESIGN_DOC.md](./DESIGN_DOC.md) — Algorithms, data flows, failure modes, pseudocode
-- [ARCHITECTURE.md](./ARCHITECTURE.md) — Implementation reference: interfaces, rules, directory structure, config schema
-- [PROGRESS.md](./PROGRESS.md) — Phase-by-phase build tracker with test requirements
-- [ADR/](./ADR/) — Architecture Decision Records (8 total)
+**Outer chain** (`http.Handler` middleware): Tracing → Router → Metrics → Auth → RateLimiter → Proxy
 
-## Source Of Truth
-
-- Treat the project root, [`IronGate/`](./), as the only source of truth.
-- Treat [`ARCHITECTURE.md`](./ARCHITECTURE.md) as the current-runtime reference when code and docs disagree.
-- Treat [`PROJECT_SPEC.md`](./PROJECT_SPEC.md), [`DESIGN_DOC.md`](./DESIGN_DOC.md), and [`PROGRESS.md`](./PROGRESS.md) as the full-project and future-phase references.
-- Do not assume planned features are already shipped just because they appear in the full-project docs.
-
-## Architecture (Two-Tier Pipeline)
-
-**Current outer chain** (`http.Handler` middleware): Tracing → Router → Metrics → Auth → RateLimiter → Proxy
-
-**Current inner chain** (`http.RoundTripper` transport): Retry → Load Balancer → Circuit Breaker → Base Transport
-
-Future-phase target architecture lives in [`DESIGN_DOC.md`](./DESIGN_DOC.md) and [`PROJECT_SPEC.md`](./PROJECT_SPEC.md). Later work should continue to preserve this request/transport split unless the runtime contract is intentionally changed.
+**Inner chain** (`http.RoundTripper` transport): Retry → Load Balancer → Circuit Breaker → Base Transport
 
 Router stores the matched `RouteConfig` in `context.Context`. All downstream middleware reads config from context, not globals.
 
@@ -65,15 +47,3 @@ Run `mise install` once in the repo root to install the pinned `k6` toolchain us
 ## Config
 
 Gateway runtime config lives in `configs/gateway.yaml`. Current route-level settings include `auth_required`, `timeout`, `rate_limit`, `retry`, `load_balancer`, and `targets`. Top-level `circuit_breaker` and `redis` config are also live.
-
-## Skill Routing
-
-When the user's request matches an available skill, invoke it as the first action:
-- Bugs, errors, "why is this broken" → `/investigate`
-- Ship, deploy, push, create PR → `/ship`
-- QA, test the site → `/qa`
-- Code review, check my diff → `/review`
-- Architecture review → `/plan-eng-review`
-- Security audit → `/cso`
-- Save progress, checkpoint → `/checkpoint`
-- Code quality, health check → `/health`

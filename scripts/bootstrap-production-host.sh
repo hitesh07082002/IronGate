@@ -5,8 +5,8 @@ set -euo pipefail
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 REPO_ROOT="$(cd "${SCRIPT_DIR}/.." && pwd)"
 
-DEPLOY_HOST="${DEPLOY_HOST:-root@168.144.80.152}"
-DEPLOY_DOMAIN="${DEPLOY_DOMAIN:-irongate.hiteshsadhwani.xyz}"
+DEPLOY_HOST="${DEPLOY_HOST:?Set DEPLOY_HOST, for example root@203.0.113.10}"
+DEPLOY_DOMAIN="${DEPLOY_DOMAIN:?Set DEPLOY_DOMAIN, for example irongate.example.com}"
 REMOTE_APP_ROOT="${REMOTE_APP_ROOT:-/opt/irongate}"
 REMOTE_ENV_FILE="${REMOTE_APP_ROOT}/shared/production.env"
 DEPLOY_USER="${DEPLOY_USER:-irongate}"

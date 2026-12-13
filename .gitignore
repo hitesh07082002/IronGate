@@ -8,3 +8,6 @@ artifacts/demo/*.log
 artifacts/demo/*.mp4
 artifacts/demo/*.typescript
 .gstack/
+
+# Local planning notes, never committed
+planning/
